@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:flowable="http://flowable.org/bpmn"
+                  id="Definitions_1"
+                  targetNamespace="http://flowable.org/bpmn">
+
+    <bpmn:error id="Error_1gn3ebp" name="HOB2_Error" errorCode="HOB2_Error" />
+    <bpmn:error id="Error_0vvjrhe" name="HOB_Error" errorCode="HOB_Error" />
+    <bpmn:error id="Error_11fpzsa" name="RFC_Error" errorCode="RFC_Error" />
+    <bpmn:error id="Error_1j4nvix" name="DMD_Error" errorCode="DMD_Error" />
+    <bpmn:error id="Error_0tjxoup" name="RM3_Error" errorCode="RM3_Error" />
+    <bpmn:error id="Error_1ggf191" name="RM4_Error" errorCode="RM4_Error" />
+    <bpmn:error id="Error_194mpss" name="RM2_Error" errorCode="RM2_Error" />
+    <bpmn:error id="Error_0me8bus" name="HOB_Error" errorCode="HOB_Error" />
+    <bpmn:error id="Error_0jyfo30" name="RFC_Error" errorCode="RFC_Error" />
+    <bpmn:error id="Error_0tx3q9q" name="DMD_Error" errorCode="DMD_Error" />
+    <bpmn:error id="Error_0l0x9ez" name="RM_Error" errorCode="RM_Error" />
+    <bpmn:error id="Error_1fooiw3" name="RM_Error" errorCode="RM_Error" />
+    <bpmn:error id="Error_0ocvcqd" name="HOB2_Error" errorCode="HOB2_Error" />
+
+    <bpmn:process id="loanApprovalProcess" name="Loan Approval Process" isExecutable="true">
+        <bpmn:sequenceFlow id="Flow_05qb6md" sourceRef="StartEvent_1" targetRef="Activity_10uz4fx" />
+        <bpmn:userTask id="Activity_10uz4fx" name="initiator" flowable:assignee="INITIATOR">
+            <bpmn:incoming>Flow_05qb6md</bpmn:incoming>
+            <bpmn:outgoing>Flow_1k41xno</bpmn:outgoing>
+        </bpmn:userTask>
+        <bpmn:subProcess id="Activity_0tlf8br" name="rm">
+            <bpmn:incoming>Flow_1df8nnh</bpmn:incoming>
+            <bpmn:incoming>Flow_015d0dg</bpmn:incoming>
+            <bpmn:outgoing>Flow_10a8luq</bpmn:outgoing>
+            <bpmn:endEvent id="Event_0vti8zc" name="end">
+                <bpmn:incoming>Flow_1ki3az3</bpmn:incoming>
+            </bpmn:endEvent>
+            <bpmn:sequenceFlow id="Flow_0faxqng" sourceRef="Activity_1urc15a" targetRef="Gateway_0ju30nw" />
+            <bpmn:sequenceFlow id="Flow_0pzm1j1" sourceRef="Event_1i9ozln" targetRef="Activity_1urc15a" />
+            <bpmn:sequenceFlow id="Flow_1ki3az3" sourceRef="Gateway_0ju30nw" targetRef="Event_0vti8zc" />
+            <bpmn:exclusiveGateway id="Gateway_0ju30nw" default="Flow_1ki3az3">
+                <bpmn:incoming>Flow_0faxqng</bpmn:incoming>
+                <bpmn:outgoing>Flow_1ki3az3</bpmn:outgoing>
+                <bpmn:outgoing>Flow_1psz1wj</bpmn:outgoing>
+            </bpmn:exclusiveGateway>
+            <bpmn:userTask id="Activity_1urc15a" name="rm" flowable:assignee="RM">
+                <bpmn:incoming>Flow_0pzm1j1</bpmn:incoming>
+                <bpmn:outgoing>Flow_0faxqng</bpmn:outgoing>
+            </bpmn:userTask>
+            <bpmn:startEvent id="Event_1i9ozln" name="start">
+                <bpmn:outgoing>Flow_0pzm1j1</bpmn:outgoing>
+            </bpmn:startEvent>
+            <bpmn:endEvent id="Event_1bo7w9p">
+                <bpmn:incoming>Flow_1psz1wj</bpmn:incoming>
+                <bpmn:errorEventDefinition id="ErrorEventDefinition_0l0x9ez" errorRef="Error_0l0x9ez" />
+            </bpmn:endEvent>
+            <bpmn:sequenceFlow id="Flow_1psz1wj" sourceRef="Gateway_0ju30nw" targetRef="Event_1bo7w9p">
+                <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'error'}]]></bpmn:conditionExpression>
+            </bpmn:sequenceFlow>
+        </bpmn:subProcess>
+        <bpmn:startEvent id="StartEvent_1" name="start">
+            <bpmn:outgoing>Flow_05qb6md</bpmn:outgoing>
+        </bpmn:startEvent>
+        <bpmn:exclusiveGateway id="Gateway_1mca44s" default="Flow_0enehgq">
+            <bpmn:incoming>Flow_10a8luq</bpmn:incoming>
+            <bpmn:outgoing>Flow_0iycitv</bpmn:outgoing>
+            <bpmn:outgoing>Flow_0enehgq</bpmn:outgoing>
+        </bpmn:exclusiveGateway>
+        <bpmn:sequenceFlow id="Flow_10a8luq" sourceRef="Activity_0tlf8br" targetRef="Gateway_1mca44s" />
+        <bpmn:endEvent id="Event_1q8jd04" name="end">
+            <bpmn:incoming>Flow_0iycitv</bpmn:incoming>
+            <bpmn:incoming>Flow_08enrob</bpmn:incoming>
+            <bpmn:incoming>Flow_0x4ocf5</bpmn:incoming>
+        </bpmn:endEvent>
+        <bpmn:sequenceFlow id="Flow_0iycitv" name="status = cancel" sourceRef="Gateway_1mca44s" targetRef="Event_1q8jd04">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'cancel'}]]></bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+        <bpmn:subProcess id="Activity_0mkzcom" name="hob">
+            <bpmn:incoming>Flow_0enehgq</bpmn:incoming>
+            <bpmn:outgoing>Flow_03zi1kt</bpmn:outgoing>
+            <bpmn:startEvent id="Event_0en41rs" name="start">
+                <bpmn:outgoing>Flow_1jaaq1e</bpmn:outgoing>
+            </bpmn:startEvent>
+            <bpmn:userTask id="Activity_1y30fd7" name="hob" flowable:assignee="HOB">
+                <bpmn:incoming>Flow_1jaaq1e</bpmn:incoming>
+                <bpmn:outgoing>Flow_1rh266t</bpmn:outgoing>
+            </bpmn:userTask>
+            <bpmn:sequenceFlow id="Flow_1jaaq1e" sourceRef="Event_0en41rs" targetRef="Activity_1y30fd7" />
+            <bpmn:exclusiveGateway id="Gateway_1utl7ii" default="Flow_13epa4e">
+                <bpmn:incoming>Flow_1rh266t</bpmn:incoming>
+                <bpmn:outgoing>Flow_13epa4e</bpmn:outgoing>
+                <bpmn:outgoing>Flow_1tv445e</bpmn:outgoing>
+            </bpmn:exclusiveGateway>
+            <bpmn:sequenceFlow id="Flow_1rh266t" sourceRef="Activity_1y30fd7" targetRef="Gateway_1utl7ii" />
+            <bpmn:endEvent id="Event_1ak67p4">
+                <bpmn:incoming>Flow_13epa4e</bpmn:incoming>
+            </bpmn:endEvent>
+            <bpmn:sequenceFlow id="Flow_13epa4e" sourceRef="Gateway_1utl7ii" targetRef="Event_1ak67p4" />
+            <bpmn:endEvent id="Event_1umvknl">
+                <bpmn:incoming>Flow_1tv445e</bpmn:incoming>
+                <bpmn:errorEventDefinition id="ErrorEventDefinition_0me8bus" errorRef="Error_0me8bus" />
+            </bpmn:endEvent>
+            <bpmn:sequenceFlow id="Flow_1tv445e" sourceRef="Gateway_1utl7ii" targetRef="Event_1umvknl">
+                <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'error'}]]></bpmn:conditionExpression>
+            </bpmn:sequenceFlow>
+        </bpmn:subProcess>
+        <bpmn:sequenceFlow id="Flow_0enehgq" sourceRef="Gateway_1mca44s" targetRef="Activity_0mkzcom" />
+        <bpmn:exclusiveGateway id="Gateway_1808quf" default="Flow_1df8nnh">
+            <bpmn:incoming>Flow_03zi1kt</bpmn:incoming>
+            <bpmn:outgoing>Flow_08enrob</bpmn:outgoing>
+            <bpmn:outgoing>Flow_1df8nnh</bpmn:outgoing>
+            <bpmn:outgoing>Flow_1gccer3</bpmn:outgoing>
+        </bpmn:exclusiveGateway>
+        <bpmn:sequenceFlow id="Flow_03zi1kt" sourceRef="Activity_0mkzcom" targetRef="Gateway_1808quf" />
+        <bpmn:sequenceFlow id="Flow_08enrob" name="status = cancel" sourceRef="Gateway_1808quf" targetRef="Event_1q8jd04">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'cancel'}]]></bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+        <bpmn:sequenceFlow id="Flow_1df8nnh" sourceRef="Gateway_1808quf" targetRef="Activity_0tlf8br" />
+        <bpmn:subProcess id="Activity_1sto9iw" name="RFC">
+            <bpmn:incoming>Flow_1gccer3</bpmn:incoming>
+            <bpmn:outgoing>Flow_0s6nxgo</bpmn:outgoing>
+            <bpmn:startEvent id="Event_1lng51o" name="start">
+                <bpmn:outgoing>Flow_0ake85b</bpmn:outgoing>
+            </bpmn:startEvent>
+            <bpmn:userTask id="Activity_130ptl6" name="rfc" flowable:assignee="RFC">
+                <bpmn:incoming>Flow_0ake85b</bpmn:incoming>
+                <bpmn:outgoing>Flow_08gbsd1</bpmn:outgoing>
+            </bpmn:userTask>
+            <bpmn:sequenceFlow id="Flow_0ake85b" sourceRef="Event_1lng51o" targetRef="Activity_130ptl6" />
+            <bpmn:exclusiveGateway id="Gateway_00ourtu" default="Flow_14b1oip">
+                <bpmn:incoming>Flow_08gbsd1</bpmn:incoming>
+                <bpmn:outgoing>Flow_14b1oip</bpmn:outgoing>
+                <bpmn:outgoing>Flow_1crk84l</bpmn:outgoing>
+            </bpmn:exclusiveGateway>
+            <bpmn:sequenceFlow id="Flow_08gbsd1" sourceRef="Activity_130ptl6" targetRef="Gateway_00ourtu" />
+            <bpmn:endEvent id="Event_1hw6g88">
+                <bpmn:incoming>Flow_14b1oip</bpmn:incoming>
+            </bpmn:endEvent>
+            <bpmn:sequenceFlow id="Flow_14b1oip" sourceRef="Gateway_00ourtu" targetRef="Event_1hw6g88" />
+            <bpmn:endEvent id="Event_01sxuqv">
+                <bpmn:incoming>Flow_1crk84l</bpmn:incoming>
+                <bpmn:errorEventDefinition id="ErrorEventDefinition_0jyfo30" errorRef="Error_0jyfo30" />
+            </bpmn:endEvent>
+            <bpmn:sequenceFlow id="Flow_1crk84l" sourceRef="Gateway_00ourtu" targetRef="Event_01sxuqv">
+                <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'error'}]]></bpmn:conditionExpression>
+            </bpmn:sequenceFlow>
+        </bpmn:subProcess>
+        <bpmn:sequenceFlow id="Flow_1gccer3" name="status = forward" sourceRef="Gateway_1808quf" targetRef="Activity_1sto9iw">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'forward'}]]></bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+        <bpmn:exclusiveGateway id="Gateway_1su2sck" default="Flow_1iha3e8">
+            <bpmn:incoming>Flow_0s6nxgo</bpmn:incoming>
+            <bpmn:outgoing>Flow_0a9da19</bpmn:outgoing>
+            <bpmn:outgoing>Flow_1iha3e8</bpmn:outgoing>
+            <bpmn:outgoing>Flow_0vea4uf</bpmn:outgoing>
+        </bpmn:exclusiveGateway>
+        <bpmn:sequenceFlow id="Flow_0s6nxgo" sourceRef="Activity_1sto9iw" targetRef="Gateway_1su2sck" />
+        <bpmn:subProcess id="Activity_05tvy7f" name="dmd">
+            <bpmn:incoming>Flow_0a9da19</bpmn:incoming>
+            <bpmn:outgoing>Flow_06lfovx</bpmn:outgoing>
+            <bpmn:startEvent id="Event_09qlrte" name="start">
+                <bpmn:outgoing>Flow_08bdkog</bpmn:outgoing>
+            </bpmn:startEvent>
+            <bpmn:userTask id="Activity_1khxp4l" name="dmd" flowable:assignee="DMD">
+                <bpmn:incoming>Flow_08bdkog</bpmn:incoming>
+                <bpmn:outgoing>Flow_1iikiba</bpmn:outgoing>
+            </bpmn:userTask>
+            <bpmn:sequenceFlow id="Flow_08bdkog" sourceRef="Event_09qlrte" targetRef="Activity_1khxp4l" />
+            <bpmn:exclusiveGateway id="Gateway_04062b5" default="Flow_1ayyz56">
+                <bpmn:incoming>Flow_1iikiba</bpmn:incoming>
+                <bpmn:outgoing>Flow_1ayyz56</bpmn:outgoing>
+                <bpmn:outgoing>Flow_1qwogxp</bpmn:outgoing>
+            </bpmn:exclusiveGateway>
+            <bpmn:sequenceFlow id="Flow_1iikiba" sourceRef="Activity_1khxp4l" targetRef="Gateway_04062b5" />
+            <bpmn:endEvent id="Event_0mexgvr">
+                <bpmn:incoming>Flow_1ayyz56</bpmn:incoming>
+            </bpmn:endEvent>
+            <bpmn:sequenceFlow id="Flow_1ayyz56" sourceRef="Gateway_04062b5" targetRef="Event_0mexgvr" />
+            <bpmn:endEvent id="Event_1ricbwj">
+                <bpmn:incoming>Flow_1qwogxp</bpmn:incoming>
+                <bpmn:errorEventDefinition id="ErrorEventDefinition_0tx3q9q" errorRef="Error_0tx3q9q" />
+            </bpmn:endEvent>
+            <bpmn:sequenceFlow id="Flow_1qwogxp" sourceRef="Gateway_04062b5" targetRef="Event_1ricbwj">
+                <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'error'}]]></bpmn:conditionExpression>
+            </bpmn:sequenceFlow>
+        </bpmn:subProcess>
+        <bpmn:sequenceFlow id="Flow_0a9da19" name="loanLimit &gt; 100000" sourceRef="Gateway_1su2sck" targetRef="Activity_05tvy7f">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${loanLimit > 100000}]]></bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+        <bpmn:exclusiveGateway id="Gateway_0nlj7ny" default="Flow_0i2gjb9">
+            <bpmn:incoming>Flow_06lfovx</bpmn:incoming>
+            <bpmn:outgoing>Flow_05xhm8j</bpmn:outgoing>
+            <bpmn:outgoing>Flow_1w9p9dz</bpmn:outgoing>
+            <bpmn:outgoing>Flow_0i2gjb9</bpmn:outgoing>
+        </bpmn:exclusiveGateway>
+        <bpmn:sequenceFlow id="Flow_06lfovx" sourceRef="Activity_05tvy7f" targetRef="Gateway_0nlj7ny" />
+        <bpmn:endEvent id="Event_0a9bh8n" name="end">
+            <bpmn:incoming>Flow_05xhm8j</bpmn:incoming>
+            <bpmn:incoming>Flow_0564fq2</bpmn:incoming>
+        </bpmn:endEvent>
+        <bpmn:sequenceFlow id="Flow_05xhm8j" name="status = cancel" sourceRef="Gateway_0nlj7ny" targetRef="Event_0a9bh8n">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'cancel'}]]></bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+        <bpmn:subProcess id="Activity_088hznw" name="rm">
+            <bpmn:incoming>Flow_1w9p9dz</bpmn:incoming>
+            <bpmn:incoming>Flow_1iha3e8</bpmn:incoming>
+            <bpmn:startEvent id="Event_0njb8uk" name="start">
+                <bpmn:outgoing>Flow_16tyhk9</bpmn:outgoing>
+            </bpmn:startEvent>
+            <bpmn:userTask id="Activity_1oglfiv" name="rm" flowable:assignee="RM">
+                <bpmn:incoming>Flow_16tyhk9</bpmn:incoming>
+                <bpmn:outgoing>Flow_0j8chjr</bpmn:outgoing>
+            </bpmn:userTask>
+            <bpmn:exclusiveGateway id="Gateway_0gzt7f4" default="Flow_1nki9t9">
+                <bpmn:incoming>Flow_0j8chjr</bpmn:incoming>
+                <bpmn:outgoing>Flow_1nki9t9</bpmn:outgoing>
+                <bpmn:outgoing>Flow_1w9iokd</bpmn:outgoing>
+            </bpmn:exclusiveGateway>
+            <bpmn:endEvent id="Event_1s3v8gi" name="end">
+                <bpmn:incoming>Flow_1nki9t9</bpmn:incoming>
+            </bpmn:endEvent>
+            <bpmn:endEvent id="Event_0043xef">
+                <bpmn:incoming>Flow_1w9iokd</bpmn:incoming>
+                <bpmn:errorEventDefinition id="ErrorEventDefinition_194mpss" errorRef="Error_194mpss" />
+            </bpmn:endEvent>
+            <bpmn:sequenceFlow id="Flow_16tyhk9" sourceRef="Event_0njb8uk" targetRef="Activity_1oglfiv" />
+            <bpmn:sequenceFlow id="Flow_0j8chjr" sourceRef="Activity_1oglfiv" targetRef="Gateway_0gzt7f4" />
+            <bpmn:sequenceFlow id="Flow_1nki9t9" sourceRef="Gateway_0gzt7f4" targetRef="Event_1s3v8gi" />
+            <bpmn:sequenceFlow id="Flow_1w9iokd" sourceRef="Gateway_0gzt7f4" targetRef="Event_0043xef">
+                <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'error'}]]></bpmn:conditionExpression>
+            </bpmn:sequenceFlow>
+        </bpmn:subProcess>
+        <bpmn:sequenceFlow id="Flow_1w9p9dz" name="status = back" sourceRef="Gateway_0nlj7ny" targetRef="Activity_088hznw">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'back'}]]></bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+        <bpmn:subProcess id="Activity_10v6p6b" name="disburse">
+            <bpmn:incoming>Flow_0i2gjb9</bpmn:incoming>
+            <bpmn:incoming>Flow_13e064v</bpmn:incoming>
+            <bpmn:startEvent id="Event_1vgcxxh" name="start">
+                <bpmn:outgoing>Flow_1klugve</bpmn:outgoing>
+            </bpmn:startEvent>
+            <bpmn:userTask id="Activity_0xo7dy0" name="disburse" flowable:assignee="DISBURSE">
+                <bpmn:incoming>Flow_1klugve</bpmn:incoming>
+                <bpmn:outgoing>Flow_1d25o6b</bpmn:outgoing>
+            </bpmn:userTask>
+            <bpmn:sequenceFlow id="Flow_1klugve" sourceRef="Event_1vgcxxh" targetRef="Activity_0xo7dy0" />
+            <bpmn:exclusiveGateway id="Gateway_1vmj0x5" default="Flow_1s5nxl7">
+                <bpmn:incoming>Flow_1d25o6b</bpmn:incoming>
+                <bpmn:outgoing>Flow_1s5nxl7</bpmn:outgoing>
+            </bpmn:exclusiveGateway>
+            <bpmn:sequenceFlow id="Flow_1d25o6b" sourceRef="Activity_0xo7dy0" targetRef="Gateway_1vmj0x5" />
+            <bpmn:endEvent id="Event_1sc9zti">
+                <bpmn:incoming>Flow_1s5nxl7</bpmn:incoming>
+            </bpmn:endEvent>
+            <bpmn:sequenceFlow id="Flow_1s5nxl7" sourceRef="Gateway_1vmj0x5" targetRef="Event_1sc9zti" />
+        </bpmn:subProcess>
+        <bpmn:sequenceFlow id="Flow_0i2gjb9" sourceRef="Gateway_0nlj7ny" targetRef="Activity_10v6p6b" />
+        <bpmn:sequenceFlow id="Flow_1iha3e8" name="status = back" sourceRef="Gateway_1su2sck" targetRef="Activity_088hznw" />
+        <bpmn:subProcess id="Activity_1dujpql" name="rm">
+            <bpmn:incoming>Flow_0nlinv9</bpmn:incoming>
+            <bpmn:incoming>Flow_1if1jtk</bpmn:incoming>
+            <bpmn:endEvent id="Event_1qu7xvh" name="end">
+                <bpmn:incoming>Flow_1gfq3qq</bpmn:incoming>
+            </bpmn:endEvent>
+            <bpmn:endEvent id="Event_0u4rogz">
+                <bpmn:incoming>Flow_064qmtu</bpmn:incoming>
+                <bpmn:errorEventDefinition id="ErrorEventDefinition_0tjxoup" errorRef="Error_0tjxoup" />
+            </bpmn:endEvent>
+            <bpmn:exclusiveGateway id="Gateway_1sf5afu" default="Flow_1gfq3qq">
+                <bpmn:incoming>Flow_0q02mbw</bpmn:incoming>
+                <bpmn:outgoing>Flow_1gfq3qq</bpmn:outgoing>
+                <bpmn:outgoing>Flow_064qmtu</bpmn:outgoing>
+            </bpmn:exclusiveGateway>
+            <bpmn:userTask id="Activity_1prlkdh" name="rm" flowable:assignee="RM">
+                <bpmn:incoming>Flow_0dmjj0v</bpmn:incoming>
+                <bpmn:outgoing>Flow_0q02mbw</bpmn:outgoing>
+            </bpmn:userTask>
+            <bpmn:startEvent id="Event_01jl74b" name="start">
+                <bpmn:outgoing>Flow_0dmjj0v</bpmn:outgoing>
+            </bpmn:startEvent>
+            <bpmn:sequenceFlow id="Flow_1gfq3qq" sourceRef="Gateway_1sf5afu" targetRef="Event_1qu7xvh" />
+            <bpmn:sequenceFlow id="Flow_064qmtu" sourceRef="Gateway_1sf5afu" targetRef="Event_0u4rogz">
+                <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'error'}]]></bpmn:conditionExpression>
+            </bpmn:sequenceFlow>
+            <bpmn:sequenceFlow id="Flow_0q02mbw" sourceRef="Activity_1prlkdh" targetRef="Gateway_1sf5afu" />
+            <bpmn:sequenceFlow id="Flow_0dmjj0v" sourceRef="Event_01jl74b" targetRef="Activity_1prlkdh" />
+        </bpmn:subProcess>
+        <bpmn:boundaryEvent id="Event_0wlipce" name="error" attachedToRef="Activity_05tvy7f">
+            <bpmn:outgoing>Flow_0nlinv9</bpmn:outgoing>
+            <bpmn:errorEventDefinition id="ErrorEventDefinition_1j4nvix" errorRef="Error_0tx3q9q" />
+        </bpmn:boundaryEvent>
+        <bpmn:sequenceFlow id="Flow_0nlinv9" sourceRef="Event_0wlipce" targetRef="Activity_1dujpql" />
+        <bpmn:subProcess id="Activity_1qyz6m0" name="rm">
+            <bpmn:incoming>Flow_156pl6h</bpmn:incoming>
+            <bpmn:incoming>Flow_171sh4w</bpmn:incoming>
+            <bpmn:endEvent id="Event_08tzti3" name="end">
+                <bpmn:incoming>Flow_1i232gp</bpmn:incoming>
+            </bpmn:endEvent>
+            <bpmn:endEvent id="Event_0a5qn2f">
+                <bpmn:incoming>Flow_1wpx0e6</bpmn:incoming>
+                <bpmn:errorEventDefinition id="ErrorEventDefinition_1ggf191" errorRef="Error_1ggf191" />
+            </bpmn:endEvent>
+            <bpmn:exclusiveGateway id="Gateway_1163p84" default="Flow_1i232gp">
+                <bpmn:incoming>Flow_0k2k8hw</bpmn:incoming>
+                <bpmn:outgoing>Flow_1i232gp</bpmn:outgoing>
+                <bpmn:outgoing>Flow_1wpx0e6</bpmn:outgoing>
+            </bpmn:exclusiveGateway>
+            <bpmn:userTask id="Activity_1wr8m9f" name="rm" flowable:assignee="RM">
+                <bpmn:incoming>Flow_0mp7ej4</bpmn:incoming>
+                <bpmn:outgoing>Flow_0k2k8hw</bpmn:outgoing>
+            </bpmn:userTask>
+            <bpmn:startEvent id="Event_14p7pwr" name="start">
+                <bpmn:outgoing>Flow_0mp7ej4</bpmn:outgoing>
+            </bpmn:startEvent>
+            <bpmn:sequenceFlow id="Flow_1i232gp" sourceRef="Gateway_1163p84" targetRef="Event_08tzti3" />
+            <bpmn:sequenceFlow id="Flow_1wpx0e6" sourceRef="Gateway_1163p84" targetRef="Event_0a5qn2f">
+                <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'error'}]]></bpmn:conditionExpression>
+            </bpmn:sequenceFlow>
+            <bpmn:sequenceFlow id="Flow_0k2k8hw" sourceRef="Activity_1wr8m9f" targetRef="Gateway_1163p84" />
+            <bpmn:sequenceFlow id="Flow_0mp7ej4" sourceRef="Event_14p7pwr" targetRef="Activity_1wr8m9f" />
+        </bpmn:subProcess>
+        <bpmn:boundaryEvent id="Event_1ns8wya" name="error" attachedToRef="Activity_0mkzcom">
+            <bpmn:outgoing>Flow_156pl6h</bpmn:outgoing>
+            <bpmn:errorEventDefinition id="ErrorEventDefinition_0vvjrhe" errorRef="Error_0me8bus" />
+        </bpmn:boundaryEvent>
+        <bpmn:sequenceFlow id="Flow_156pl6h" sourceRef="Event_1ns8wya" targetRef="Activity_1qyz6m0" />
+        <bpmn:boundaryEvent id="Event_0ptw60w" name="error" attachedToRef="Activity_1sto9iw">
+            <bpmn:outgoing>Flow_171sh4w</bpmn:outgoing>
+            <bpmn:errorEventDefinition id="ErrorEventDefinition_11fpzsa" errorRef="Error_0jyfo30" />
+        </bpmn:boundaryEvent>
+        <bpmn:sequenceFlow id="Flow_171sh4w" sourceRef="Event_0ptw60w" targetRef="Activity_1qyz6m0" />
+        <bpmn:exclusiveGateway id="Gateway_1ixg1ia" default="Flow_1jtbxkz">
+            <bpmn:incoming>Flow_1k41xno</bpmn:incoming>
+            <bpmn:outgoing>Flow_015d0dg</bpmn:outgoing>
+            <bpmn:outgoing>Flow_1jtbxkz</bpmn:outgoing>
+        </bpmn:exclusiveGateway>
+        <bpmn:sequenceFlow id="Flow_1k41xno" sourceRef="Activity_10uz4fx" targetRef="Gateway_1ixg1ia" />
+        <bpmn:sequenceFlow id="Flow_015d0dg" sourceRef="Gateway_1ixg1ia" targetRef="Activity_0tlf8br">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'forward'}]]></bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+        <bpmn:endEvent id="Event_1aa97jg" name="end">
+            <bpmn:incoming>Flow_1jtbxkz</bpmn:incoming>
+        </bpmn:endEvent>
+        <bpmn:sequenceFlow id="Flow_1jtbxkz" sourceRef="Gateway_1ixg1ia" targetRef="Event_1aa97jg" />
+        <bpmn:boundaryEvent id="Event_0j8a7jj" name="error" attachedToRef="Activity_0tlf8br">
+            <bpmn:outgoing>Flow_0za4j0h</bpmn:outgoing>
+            <bpmn:errorEventDefinition id="ErrorEventDefinition_1fooiw3" errorRef="Error_0l0x9ez" />
+        </bpmn:boundaryEvent>
+        <bpmn:endEvent id="Event_0ubsr7c" name="end">
+            <bpmn:incoming>Flow_0za4j0h</bpmn:incoming>
+        </bpmn:endEvent>
+        <bpmn:sequenceFlow id="Flow_0za4j0h" sourceRef="Event_0j8a7jj" targetRef="Event_0ubsr7c" />
+        <bpmn:subProcess id="Activity_0779idr" name="hob final approval">
+            <bpmn:incoming>Flow_0vea4uf</bpmn:incoming>
+            <bpmn:outgoing>Flow_0ll3ceu</bpmn:outgoing>
+            <bpmn:startEvent id="Event_05ukmo5" name="start">
+                <bpmn:outgoing>Flow_0u9s49w</bpmn:outgoing>
+            </bpmn:startEvent>
+            <bpmn:userTask id="Activity_0i74ysm" name="hob" flowable:assignee="HOB">
+                <bpmn:incoming>Flow_0u9s49w</bpmn:incoming>
+                <bpmn:outgoing>Flow_05gchi1</bpmn:outgoing>
+            </bpmn:userTask>
+            <bpmn:exclusiveGateway id="Gateway_0rj5ouo" default="Flow_04fs3ju">
+                <bpmn:incoming>Flow_05gchi1</bpmn:incoming>
+                <bpmn:outgoing>Flow_04fs3ju</bpmn:outgoing>
+                <bpmn:outgoing>Flow_0gft032</bpmn:outgoing>
+            </bpmn:exclusiveGateway>
+            <bpmn:endEvent id="Event_1tyg5q1">
+                <bpmn:incoming>Flow_04fs3ju</bpmn:incoming>
+            </bpmn:endEvent>
+            <bpmn:endEvent id="Event_0y27rbi">
+                <bpmn:incoming>Flow_0gft032</bpmn:incoming>
+                <bpmn:errorEventDefinition id="ErrorEventDefinition_1gn3ebp" errorRef="Error_1gn3ebp" />
+            </bpmn:endEvent>
+            <bpmn:sequenceFlow id="Flow_0u9s49w" sourceRef="Event_05ukmo5" targetRef="Activity_0i74ysm" />
+            <bpmn:sequenceFlow id="Flow_05gchi1" sourceRef="Activity_0i74ysm" targetRef="Gateway_0rj5ouo" />
+            <bpmn:sequenceFlow id="Flow_04fs3ju" sourceRef="Gateway_0rj5ouo" targetRef="Event_1tyg5q1" />
+            <bpmn:sequenceFlow id="Flow_0gft032" sourceRef="Gateway_0rj5ouo" targetRef="Event_0y27rbi">
+                <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'error'}]]></bpmn:conditionExpression>
+            </bpmn:sequenceFlow>
+        </bpmn:subProcess>
+        <bpmn:boundaryEvent id="Event_1v5xl0p" name="error" attachedToRef="Activity_0779idr">
+            <bpmn:outgoing>Flow_0x4ocf5</bpmn:outgoing>
+            <bpmn:errorEventDefinition id="ErrorEventDefinition_0ocvcqd" errorRef="Error_1gn3ebp" />
+        </bpmn:boundaryEvent>
+        <bpmn:sequenceFlow id="Flow_0vea4uf" name="2000&lt;-loanLimit&lt;= 100000" sourceRef="Gateway_1su2sck" targetRef="Activity_0779idr">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${loanLimit > 2000 && loanLimit <= 100000}]]></bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+        <bpmn:exclusiveGateway id="Gateway_0eva61u" default="Flow_13e064v">
+            <bpmn:incoming>Flow_0ll3ceu</bpmn:incoming>
+            <bpmn:outgoing>Flow_13e064v</bpmn:outgoing>
+            <bpmn:outgoing>Flow_0564fq2</bpmn:outgoing>
+            <bpmn:outgoing>Flow_1if1jtk</bpmn:outgoing>
+        </bpmn:exclusiveGateway>
+        <bpmn:sequenceFlow id="Flow_0ll3ceu" sourceRef="Activity_0779idr" targetRef="Gateway_0eva61u" />
+        <bpmn:sequenceFlow id="Flow_13e064v" name="status = approve" sourceRef="Gateway_0eva61u" targetRef="Activity_10v6p6b" />
+        <bpmn:sequenceFlow id="Flow_0564fq2" name="status = cancel" sourceRef="Gateway_0eva61u" targetRef="Event_0a9bh8n">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'cancel'}]]></bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+        <bpmn:sequenceFlow id="Flow_1if1jtk" name="status = back" sourceRef="Gateway_0eva61u" targetRef="Activity_1dujpql">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${status == 'back'}]]></bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+        <bpmn:sequenceFlow id="Flow_0x4ocf5" sourceRef="Event_1v5xl0p" targetRef="Event_1q8jd04" />
+    </bpmn:process>
+
+</bpmn:definitions>
